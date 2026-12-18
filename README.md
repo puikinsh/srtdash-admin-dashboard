@@ -2,7 +2,7 @@
 
 SRTdash is a free, multipurpose admin dashboard template designed for web applications, SaaS products, and back-office panels. It ships with **56 ready-to-use pages** covering everything from analytics dashboards and data tables to chat, email, file management, user profiles, and full authentication flows — all built on **Bootstrap 5.3.9** with pure **vanilla JavaScript**. No jQuery, no build tools, no framework lock-in.
 
-The template features four distinct dashboard layouts (ICO/Crypto, Ecommerce, SEO/Marketing, and a horizontal-menu variant), each populated with realistic demo data rendered through Chart.js, Highcharts, ZingChart, and AmCharts. Every page is fully responsive, accessible out of the box (skip links, focus-visible, reduced-motion support), and optimized with AVIF images, modern font loading, and a GA4 tracking placeholder.
+The template features four distinct dashboard layouts (ICO/Crypto, Ecommerce, SEO/Marketing, and a horizontal-menu variant), each populated with realistic demo data rendered through Chart.js, Highcharts, ZingChart, and AmCharts. Every page is fully responsive, accessible out of the box (skip links, focus-visible, reduced-motion support), and optimized with AVIF images, and modern font loading.
 
 Whether you are bootstrapping an internal tool, prototyping a client project, or learning Bootstrap 5, SRTdash gives you a polished starting point with clean, modular code you can understand and extend in minutes.
 
@@ -22,6 +22,14 @@ Whether you are bootstrapping an internal tool, prototyping a client project, or
   <a href="https://colorlib.com/polygon/srtdash/index.html"><strong>Live Preview</strong></a>
 </p>
 
+## Try the SRTdash dashboard
+
+Filter the market view and try the currency converter with sample rates. Open **Market breadth** in Reports and select **Ask analyst** to explore the sample data.
+
+**[SRTdash 2.2.0](https://github.com/puikinsh/srtdash-admin-dashboard/releases/tag/v2.2.0)** · [Try Market watchlist](https://colorlib.com/polygon/srtdash/index.html?tool=focus) · [33 components](https://srtdash.colorlib.com/components/) · [Page builder](https://colorlib.com/polygon/srtdash/index.html?tool=templates) · [Guides](https://srtdash.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting HTML and running the browser tests.
+
 ## Highlights
 
 - **56 pages** — 4 dashboard variants, 9 app pages, 25+ UI components, auth flows, error pages
@@ -31,8 +39,8 @@ Whether you are bootstrapping an internal tool, prototyping a client project, or
 - **AVIF images** with `<picture>` JPG/PNG fallback on every image
 - **Accessible** — skip links, `focus-visible`, `prefers-reduced-motion`
 - **Font Awesome 7.1** + Themify Icons — two full icon sets included
-- **GA4 ready** — tracking placeholder on every page
-- **No build step** — open any HTML file and go
+- **Analytics** — disabled by default
+- **No build step** — serve the `srtdash/` directory over HTTP
 
 ## Premium Admin Dashboards
 
@@ -109,12 +117,12 @@ Looking for more features, more pages, and dedicated support? Check out our prem
 
 ```bash
 # Python
-cd srtdash && python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1 --directory srtdash
 
-# Node
-npx http-server srtdash
+# Or use Node
+npx http-server srtdash -a 127.0.0.1 -p 8000
 
-# Then visit http://localhost:8000
+# Then visit http://127.0.0.1:8000
 ```
 
 There is a [starter template](srtdash/starter.html) for creating new pages — copy it, update the `<title>` and `<meta description>`, and add your content inside `.main-content-inner`.
@@ -151,7 +159,13 @@ There is a [starter template](srtdash/starter.html) for creating new pages — c
 | [barchart.html](srtdash/barchart.html) | Bar charts (Chart.js, Highcharts, AmCharts) |
 | [linechart.html](srtdash/linechart.html) | Line charts (Chart.js, Highcharts, ZingChart, AmCharts) |
 | [piechart.html](srtdash/piechart.html) | Pie / doughnut charts (Chart.js, ZingChart, AmCharts, Highcharts) |
-| [maps.html](srtdash/maps.html) | Google Maps |
+| [maps.html](srtdash/maps.html) | Interactive Leaflet map and six AmCharts examples |
+
+### Explore a map
+
+On [Maps](srtdash/maps.html), choose a Lower Manhattan landmark or select a numbered pin. Use **Recenter** to return to the selected location or **Show all** to compare locations. The local sketch uses approximate streets and needs no API key. Use **Download locations** to export the landmarks as GeoJSON.
+
+**Load OpenStreetMap streets** requests tiles from OpenStreetMap. If tiles fail, the sketch returns. Before a production rollout, choose a tile service suited to your traffic and update the layer URL and attribution in [office-map.js](srtdash/assets/js/office-map.js). The six AmCharts examples use external scripts and link back to the local sketch when the library is unavailable.
 
 ### UI Components
 
@@ -183,9 +197,10 @@ Login (3 variants), Register (4 variants), Forgot Password, Reset Password, Scre
 |---------|---------|--------|
 | Bootstrap | 5.3.9 | Vendor (bundle with Popper) |
 | MetisMenuJS | 1.4.0 | Vendor |
-| Swiper | 14.4.0 | Vendor |
+| Swiper | 14.5.0 | Vendor |
 | Simple-DataTables | 10.x | CDN |
-| Chart.js | 4.6.1 | CDN |
+| Chart.js | 4.6.3 | Vendor |
+| Leaflet | 1.9.4 | Vendor |
 | Highcharts | 13.1.1 | CDN |
 | ZingChart | 2.9.16 | CDN |
 | Font Awesome | 7.3.1 Free | Vendor |

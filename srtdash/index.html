@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
+    <script src="assets/native-ui/prefs.js"></script>
     <title>ICO Dashboard - SRTdash Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="ICO cryptocurrency dashboard with real-time market data, sales reports, and trading analytics.">
+    <meta name="description" content="Explore sample cryptocurrency trends, compare markets and try a simulated currency converter in SRTdash.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -20,9 +21,13 @@
     <link rel="stylesheet" href="assets/css/default-css.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/native-ui/base.css">
+    <link rel="stylesheet" href="assets/native-ui/template.css">
+    <script src="assets/native-ui/labels.js" defer></script>
+    <script src="assets/native-ui/page.js" defer></script>
 </head>
 
-<body>
+<body class="market-dashboard">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- preloader area start -->
     <div id="preloader">
@@ -186,7 +191,7 @@
                         </div>
                         <div class="search-box float-start">
                             <form action="#">
-                                <input type="text" name="search" placeholder="Search..." required>
+                                <input type="search" name="search" aria-label="Search pages" placeholder="Search…" required>
                                 <i class="ti-search"></i>
                             </form>
                         </div>
@@ -198,10 +203,10 @@
                             <li id="full-view-exit"><i class="ti-zoom-out"></i></li>
                             <li class="dropdown">
                                 <i class="ti-bell dropdown-toggle" data-bs-toggle="dropdown">
-                                    <span>2</span>
+                                    <span>3</span>
                                 </i>
                                 <div class="dropdown-menu bell-notify-box notify-box">
-                                    <span class="notify-title">You have 3 new notifications <a href="#">view all</a></span>
+                                    <span class="notify-title">You have 3 new notifications <a href="notifications.html">View all</a></span>
                                     <div class="notify-list">
                                         <a href="#" class="notify-item">
                                             <div class="notify-thumb"><i class="ti-key bg-danger"></i></div>
@@ -258,7 +263,7 @@
                             <li class="dropdown">
                                 <i class="fa-regular fa-envelope dropdown-toggle" data-bs-toggle="dropdown"><span>3</span></i>
                                 <div class="dropdown-menu notify-box nt-enveloper-box">
-                                    <span class="notify-title">You have 3 new notifications <a href="#">view all</a></span>
+                                    <span class="notify-title">You have 3 new messages <a href="email.html">View all</a></span>
                                     <div class="notify-list">
                                         <a href="#" class="notify-item">
                                             <div class="notify-thumb">
@@ -356,10 +361,10 @@
                     <div class="col-sm-6 clearfix">
                         <div class="user-profile float-end">
                             <picture><source srcset="assets/images/author/avatar.avif" type="image/avif"><img class="avatar user-thumb" src="assets/images/author/avatar.png" alt="avatar"></picture>
-                            <h4 class="user-name dropdown-toggle" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
+                            <button type="button" class="user-name dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false">Aigars Silkalns <i class="fa-solid fa-angle-down" aria-hidden="true"></i></button>
                             <div class="dropdown-menu user-dropdown">
                                 <a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
-                                <a class="dropdown-item" href="notifications.html"><i class="fa-solid fa-envelope"></i> Inbox <span class="badge rounded-pill bg-primary ms-auto">3</span></a>
+                                <a class="dropdown-item" href="email.html"><i class="fa-solid fa-envelope"></i> Inbox <span class="badge rounded-pill bg-primary ms-auto">3</span></a>
                                 <a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Account Settings</a>
                                 <a class="dropdown-item" href="screenlock.html"><i class="fa-solid fa-lock"></i> Lock Screen</a>
                                 <div class="dropdown-divider"></div>
@@ -371,20 +376,28 @@
             </div>
             <!-- page title area end -->
             <div class="main-content-inner" id="main-content">
+                <div class="market-home">
                 <!-- sales report area start -->
-                <div class="sales-report-area mt-5 mb-5">
+                <div class="market-tools d-flex flex-wrap gap-3 justify-content-between align-items-center my-4">
+                    <div class="d-flex align-items-center gap-2"><span class="market-dot"></span>Market overview · Sample prices</div>
+                    <nav class="d-flex gap-2 flex-wrap" aria-label="Market tools">
+                        <a class="btn btn-outline-secondary" href="#converter"><i class="fa-solid fa-arrow-right-arrow-left me-2" aria-hidden="true"></i>Convert</a>
+                        <a class="btn market-builder" href="index.html?tool=customize"><i class="ti-layout-grid2 me-2" aria-hidden="true"></i>Customize</a>
+                    </nav>
+                </div>
+                <div class="sales-report-area mb-4" data-widget-title="Market prices">
                     <div class="row">
                         <div class="col-md-4">
                             <div class="single-report mb-xs-30">
-                                <div class="s-report-inner pe--20 pt--30 mb-3">
+                                <div class="s-report-inner pe-3 pt--30 mb-3">
                                     <div class="icon icon-blue"><i class="fa-brands fa-bitcoin"></i></div>
                                     <div class="s-report-title d-flex justify-content-between">
                                         <h4 class="header-title mb-0">Bitcoin</h4>
                                         <p>24 H</p>
                                     </div>
                                     <div class="d-flex justify-content-between pb-2">
-                                        <h2>$ 4567809,987</h2>
-                                        <span>- 45.87</span>
+                                        <h2>$62,540.00</h2>
+                                        <span class="text-success">+2.18%</span>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales1" height="100"></canvas>
@@ -392,15 +405,15 @@
                         </div>
                         <div class="col-md-4">
                             <div class="single-report mb-xs-30">
-                                <div class="s-report-inner pe--20 pt--30 mb-3">
+                                <div class="s-report-inner pe-3 pt--30 mb-3">
                                     <div class="icon icon-amber"><i class="fa-solid fa-bolt"></i></div>
                                     <div class="s-report-title d-flex justify-content-between">
-                                        <h4 class="header-title mb-0">Bitcoin Dash</h4>
+                                        <h4 class="header-title mb-0">Bitcoin Cash</h4>
                                         <p>24 H</p>
                                     </div>
                                     <div class="d-flex justify-content-between pb-2">
-                                        <h2>$ 4567809,987</h2>
-                                        <span>- 45.87</span>
+                                        <h2>$384.52</h2>
+                                        <span class="text-success">+0.74%</span>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales2" height="100"></canvas>
@@ -408,15 +421,15 @@
                         </div>
                         <div class="col-md-4">
                             <div class="single-report">
-                                <div class="s-report-inner pe--20 pt--30 mb-3">
+                                <div class="s-report-inner pe-3 pt--30 mb-3">
                                     <div class="icon icon-emerald"><i class="fa-brands fa-ethereum"></i></div>
                                     <div class="s-report-title d-flex justify-content-between">
                                         <h4 class="header-title mb-0">Ethereum</h4>
                                         <p>24 H</p>
                                     </div>
                                     <div class="d-flex justify-content-between pb-2">
-                                        <h2>$ 4567809,987</h2>
-                                        <span>- 45.87</span>
+                                        <h2>$3,210.00</h2>
+                                        <span class="text-success">+1.35%</span>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales3" height="100"></canvas>
@@ -426,15 +439,16 @@
                 </div>
                 <!-- sales report area end -->
                 <!-- overview area start -->
-                <div class="row">
+                <div class="row" data-widget-title="Overview and distribution">
                     <div class="col-xl-9 col-lg-8">
                         <div class="card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h4 class="header-title mb-0">Overview</h4>
-                                    <select class="custome-select border-0 pe-3">
-                                        <option selected>Last 24 Hours</option>
-                                        <option value="0">01 July 2018</option>
+                                    <select class="form-select form-select-sm w-auto" aria-label="Overview period" id="overview-period">
+                                        <option value="21">Last 21 days</option>
+                                        <option value="14">Last 14 days</option>
+                                        <option value="7">Last 7 days</option>
                                     </select>
                                 </div>
                                 <div id="overview-chart-wrap"><canvas id="overview-chart"></canvas></div>
@@ -452,15 +466,18 @@
                 </div>
                 <!-- overview area end -->
                 <!-- market value area start -->
-                <div class="row mt-5 mb-5">
+                <div class="row mt-5 mb-5" data-widget-title="Market trends">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-body">
-                                <div class="d-sm-flex justify-content-between align-items-center">
-                                    <h4 class="header-title mb-0">Market Value And Trends</h4>
-                                    <select class="custome-select border-0 pe-3">
-                                        <option selected>Last 24 Hours</option>
-                                        <option value="0">01 July 2018</option>
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center" id="market">
+                                    <h4 class="header-title mb-0">Market trends</h4>
+                                    <span id="market-count" role="status" class="small text-muted me-auto"></span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="export-market">Export CSV</button>
+                                    <select class="form-select form-select-sm w-auto" id="market-filter" aria-label="Filter by trend">
+                                        <option value="">All trends</option>
+                                        <option value="up">Gainers</option>
+                                        <option value="down">Decliners</option>
                                     </select>
                                 </div>
                                 <div class="market-status-table mt-4">
@@ -470,9 +487,9 @@
                                                 <td class="mv-icon">Logo</td>
                                                 <td class="coin-name">Coin Name</td>
                                                 <td class="buy">Buy</td>
-                                                <td class="sell">Sells</td>
+                                                <td class="sell">Sell</td>
                                                 <td class="trends">Trends</td>
-                                                <td class="attachments">Attachments</td>
+                                                <td class="attachments">Price</td>
                                                 <td class="stats-chart">Stats</td>
                                             </tr>
                                             <tr>
@@ -480,8 +497,8 @@
                                                 <td class="coin-name">Dashcoin</td>
                                                 <td class="buy">30% <i class="fa-solid fa-caret-down text-danger"></i></td>
                                                 <td class="sell">20% <i class="fa-solid fa-caret-up text-success"></i></td>
-                                                <td class="trends"><i class="fa-solid fa-arrow-trend-up text-success"></i></td>
-                                                <td class="attachments">$ 56746,857</td>
+                                                <td class="trends" data-trend="up"><span class="visually-hidden">Trend up</span><i aria-hidden="true" class="fa-solid fa-arrow-trend-up text-success"></i></td>
+                                                <td class="attachments">$25.42</td>
                                                 <td class="stats-chart">
                                                     <canvas id="mvaluechart"></canvas>
                                                 </td>
@@ -491,8 +508,8 @@
                                                 <td class="coin-name">LiteCoin</td>
                                                 <td class="buy">30% <i class="fa-solid fa-caret-down text-danger"></i></td>
                                                 <td class="sell">20% <i class="fa-solid fa-caret-up text-success"></i></td>
-                                                <td class="trends"><i class="fa-solid fa-arrow-trend-down text-danger"></i></td>
-                                                <td class="attachments">$ 56746,857</td>
+                                                <td class="trends" data-trend="down"><span class="visually-hidden">Trend down</span><i aria-hidden="true" class="fa-solid fa-arrow-trend-down text-danger"></i></td>
+                                                <td class="attachments">$72.50</td>
                                                 <td class="stats-chart">
                                                     <canvas id="mvaluechart2"></canvas>
                                                 </td>
@@ -502,19 +519,19 @@
                                                 <td class="coin-name">Ethereum</td>
                                                 <td class="buy">30% <i class="fa-solid fa-caret-down text-danger"></i></td>
                                                 <td class="sell">20% <i class="fa-solid fa-caret-up text-success"></i></td>
-                                                <td class="trends"><i class="fa-solid fa-arrow-trend-up text-success"></i></td>
-                                                <td class="attachments">$ 56746,857</td>
+                                                <td class="trends" data-trend="up"><span class="visually-hidden">Trend up</span><i aria-hidden="true" class="fa-solid fa-arrow-trend-up text-success"></i></td>
+                                                <td class="attachments">$3,210.00</td>
                                                 <td class="stats-chart">
                                                     <canvas id="mvaluechart3"></canvas>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td class="mv-icon"><span class="mv-coin-icon mv-emerald"><i class="fa-brands fa-bitcoin"></i></span></td>
-                                                <td class="coin-name">Bitcoindash</td>
+                                                <td class="coin-name">Bitcoin Cash</td>
                                                 <td class="buy">30% <i class="fa-solid fa-caret-down text-danger"></i></td>
                                                 <td class="sell">20% <i class="fa-solid fa-caret-up text-success"></i></td>
-                                                <td class="trends"><i class="fa-solid fa-arrow-trend-up text-success"></i></td>
-                                                <td class="attachments">$ 56746,857</td>
+                                                <td class="trends" data-trend="up"><span class="visually-hidden">Trend up</span><i aria-hidden="true" class="fa-solid fa-arrow-trend-up text-success"></i></td>
+                                                <td class="attachments">$384.52</td>
                                                 <td class="stats-chart">
                                                     <canvas id="mvaluechart4"></canvas>
                                                 </td>
@@ -528,28 +545,28 @@
                 </div>
                 <!-- market value area end -->
                 <!-- row area start -->
-                <div class="row">
+                <div class="row" data-widget-title="Prices and trading history">
                     <!-- Live Crypto Price area start -->
                     <div class="col-lg-4">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="header-title">Live Crypto Price</h4>
+                                <h4 class="header-title">Sample prices</h4>
                                 <div class="cripto-live mt-5">
                                     <ul>
                                         <li>
-                                            <div class="icon icon-blue"><i class="fa-brands fa-bitcoin"></i></div> Bitcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$876909.00</span></li>
+                                            <div class="icon icon-blue"><i class="fa-brands fa-bitcoin"></i></div> Bitcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$62,540.00</span></li>
                                         <li>
-                                            <div class="icon icon-indigo"><i class="fa-solid fa-coins"></i></div> Litecoin<span><i class="fa-solid fa-arrow-trend-up"></i>$29780.00</span></li>
+                                            <div class="icon icon-indigo"><i class="fa-solid fa-coins"></i></div> Litecoin<span><i class="fa-solid fa-arrow-trend-down"></i>$72.50</span></li>
                                         <li>
-                                            <div class="icon icon-amber"><i class="fa-solid fa-bolt"></i></div> Dashcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$13276.00</span></li>
+                                            <div class="icon icon-amber"><i class="fa-solid fa-bolt"></i></div> Dashcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$25.42</span></li>
                                         <li>
-                                            <div class="icon icon-emerald"><i class="fa-brands fa-bitcoin"></i></div> Bitcoindash<span><i class="fa-solid fa-arrow-trend-down"></i>$5684.890</span></li>
+                                            <div class="icon icon-emerald"><i class="fa-brands fa-bitcoin"></i></div> Bitcoin Cash<span><i class="fa-solid fa-arrow-trend-up"></i>$384.52</span></li>
                                         <li>
-                                            <div class="icon icon-blue"><i class="fa-brands fa-ethereum"></i></div> Ethereum<span><i class="fa-solid fa-arrow-trend-down"></i>$3890.98</span></li>
+                                            <div class="icon icon-blue"><i class="fa-brands fa-ethereum"></i></div> Ethereum<span><i class="fa-solid fa-arrow-trend-up"></i>$3,210.00</span></li>
                                         <li>
-                                            <div class="icon icon-indigo"><i class="fa-solid fa-coins"></i></div> Tcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$750.789</span></li>
+                                            <div class="icon icon-indigo"><i class="fa-solid fa-coins"></i></div> Tcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$750.79</span></li>
                                         <li>
-                                            <div class="icon icon-amber"><i class="fa-brands fa-bitcoin"></i></div> Bitcoin<span><i class="fa-solid fa-arrow-trend-up"></i>$325.037</span></li>
+                                            <div class="icon icon-amber"><i class="fa-brands fa-bitcoin"></i></div> BNB<span><i class="fa-solid fa-arrow-trend-up"></i>$325.04</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -561,7 +578,7 @@
                         <div class="card">
                             <div class="card-body">
                                 <div class="d-sm-flex justify-content-between align-items-center">
-                                    <h4 class="header-title">Trading History</h4>
+                                    <h4 class="header-title" id="order-history">Trading History</h4>
                                     <div class="trd-history-tabs">
                                         <ul class="nav" role="tablist">
                                             <li>
@@ -572,9 +589,10 @@
                                             </li>
                                         </ul>
                                     </div>
-                                    <select class="custome-select border-0 pe-3">
-                                        <option selected>Last 24 Hours</option>
-                                        <option value="0">01 July 2018</option>
+                                    <select class="form-select form-select-sm w-auto" aria-label="Filter order status" id="history-filter">
+                                        <option value="">All orders</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Completed">Completed</option>
                                     </select>
                                 </div>
                                 <div class="trad-history mt-4">
@@ -592,21 +610,21 @@
                                                     <tr>
                                                         <td>78211</td>
                                                         <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td data-status="Pending">Pending</td>
                                                         <td>$758.90</td>
                                                         <td>$05245.090</td>
                                                     </tr>
                                                     <tr>
                                                         <td>782782</td>
-                                                        <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td>4.10 AM</td>
+                                                        <td data-status="Completed">Completed</td>
                                                         <td>$77878.90</td>
                                                         <td>$7778.090</td>
                                                     </tr>
                                                     <tr>
                                                         <td>89675978</td>
                                                         <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td data-status="Pending">Pending</td>
                                                         <td>$0768.90</td>
                                                         <td>$0945.090</td>
                                                     </tr>
@@ -626,21 +644,21 @@
                                                     <tr>
                                                         <td>8964978</td>
                                                         <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td data-status="Pending">Pending</td>
                                                         <td>$445.90</td>
                                                         <td>$094545.090</td>
                                                     </tr>
                                                     <tr>
                                                         <td>89675978</td>
                                                         <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td data-status="Pending">Pending</td>
                                                         <td>$78.90</td>
                                                         <td>$074852945.090</td>
                                                     </tr>
                                                     <tr>
                                                         <td>78527878</td>
-                                                        <td>4.00 AM</td>
-                                                        <td>Pending</td>
+                                                        <td>4.35 AM</td>
+                                                        <td data-status="Completed">Completed</td>
                                                         <td>$0768.90</td>
                                                         <td>$65465.090</td>
                                                     </tr>
@@ -655,21 +673,21 @@
                     <!-- trading history area end -->
                 </div>
                 <!-- row area end -->
-                <div class="row mt-5">
+                <div class="row mt-5" data-widget-title="Market tools and currency calculator">
                     <!-- latest news area start -->
                     <div class="col-xl-6">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="header-title">Latest News</h4>
+                                <h4 class="header-title">Market tools</h4>
                                 <div class="letest-news mt-5">
                                     <div class="single-post mb-xs-40 mb-sm-40">
                                         <div class="lts-thumb">
                                             <picture><source srcset="assets/images/blog/post-thumb1.avif" type="image/avif"><img src="assets/images/blog/post-thumb1.jpg" alt="post thumb"></picture>
                                         </div>
                                         <div class="lts-content">
-                                            <span>Admin Post</span>
-                                            <h2><a href="#">Sed ut perspiciatis unde omnis iste.</a></h2>
-                                            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some...</p>
+                                            <span>Market analyst</span>
+                                            <h2><a href="index.html?tool=analyst">Review market trends</a></h2>
+                                            <p>Ask the analyst about the selected assets and compare their sample prices.</p>
                                         </div>
                                     </div>
                                     <div class="single-post">
@@ -677,9 +695,9 @@
                                             <picture><source srcset="assets/images/blog/post-thumb2.avif" type="image/avif"><img src="assets/images/blog/post-thumb2.jpg" alt="post thumb"></picture>
                                         </div>
                                         <div class="lts-content">
-                                            <span>Admin Post</span>
-                                            <h2><a href="#">Sed ut perspiciatis unde omnis iste.</a></h2>
-                                            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some...</p>
+                                            <span>Currency calculator</span>
+                                            <h2><a href="#converter">Convert a sample amount</a></h2>
+                                            <p>Switch between dollars and a digital asset using the built-in sample rates.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -691,29 +709,30 @@
                     <div class="col-xl-6 mt-md-30 mt-xs-30 mt-sm-30">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="header-title">Exchange</h4>
-                                <div class="exhcange-rate mt-5">
-                                    <form action="#">
-                                        <div class="input-form">
-                                            <input type="text" value="0.76834">
-                                            <span>BTC</span>
-                                        </div>
-                                        <div class="exchange-devider">To</div>
-                                        <div class="input-form">
-                                            <input type="text" value="5689.846">
-                                            <span>USD</span>
-                                        </div>
-                                        <div class="exchange-btn">
-                                            <button type="submit">Exchange Now</button>
-                                        </div>
-                                    </form>
+                                <h4 class="header-title" id="converter">Currency calculator</h4>
+                                <div class="market-converter">
+                                    <p class="mb-3">Try a fixed sample rate. No trades are placed.</p>
+                                    <label for="market-asset" class="form-label">Asset</label>
+                                    <select class="form-select mb-3" id="market-asset">
+                                        <option value="BTC" data-rate="62540">Bitcoin</option>
+                                        <option value="BCH" data-rate="384.52">Bitcoin Cash</option>
+                                        <option value="ETH" data-rate="3210">Ethereum</option>
+                                    </select>
+                                    <label for="market-input" class="form-label">Amount</label>
+                                    <div class="input-group">
+                                        <input id="market-input" class="form-control" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="0.5">
+                                        <span class="input-group-text" id="market-unit">BTC</span>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-secondary my-3" id="swap-units"><i class="fa-solid fa-arrow-right-arrow-left me-2" aria-hidden="true"></i>Swap currencies</button>
+                                    <output class="d-block fs-4 fw-semibold" id="market-result" for="market-input market-asset" aria-live="polite"></output>
+                                    <div class="small text-muted" id="market-rate"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- exchange area end -->
                 </div>
-                <!-- row area start-->
+                </div>
             </div>
         </div>
         <!-- main content area end -->
@@ -910,20 +929,13 @@
     <script src="assets/js/metismenujs.min.js"></script>
 
     <!-- Chart.js 4 -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+    <script src="assets/js/chart.umd.min.js"></script>
     <!-- all line chart activation -->
     <script src="assets/js/line-chart.js"></script>
     <!-- all pie chart -->
     <script src="assets/js/pie-chart.js"></script>
     <script src="assets/js/scripts.js"></script>
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-XXXXXXXXXX");
-    </script>
+    <script src="assets/js/market.js"></script>
 </body>
 
 </html>

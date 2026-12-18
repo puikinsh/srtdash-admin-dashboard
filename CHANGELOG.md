@@ -2,7 +2,19 @@
 
 All notable changes to the SRTdash Admin Dashboard template are documented here.
 
-## Unreleased
+## [2.2.0] - 2026-12-18
+
+- Add Market watchlist to the existing menu, linked to local sample records.
+- Expand the page builder to 33 components, editable project files, 24 blocks and interactive HTML downloads.
+- Connect board deadlines, reminders, inbox drafts, bulk archive, team chat, notifications and invoice previews.
+- Add the **Market breadth** report with filters, CSV export and an offline analyst that links to the underlying records.
+- Filter the market view and try the currency converter with sample rates.
+- Add a [dashboard builder and page templates](DASHBOARD.md) inside SRTdash. Reorder and hide existing sections, save layouts locally and export reusable HTML.
+- Add dark mode, Spanish and Arabic display preferences, responsive table actions and browser regression coverage.
+- Update the browser test dependencies and document the static and source editions separately.
+- Replace the embedded map credential and Google Maps script with Leaflet 1.9.4, a local Lower Manhattan sketch, keyboard-accessible markers and optional OpenStreetMap tiles.
+- Export locations as GeoJSON and link to the local map when AmCharts is unavailable.
+- Bundle Chart.js 4.6.3 locally and update Swiper to 14.5.0.
 
 ## v2.1.1 - 2026-11-16
 

@@ -236,43 +236,9 @@ createSparkline('mvaluechart4', [12, 30, 30, 18, 10, 25, 5, 30, 22, 15, 28, 35, 
 
 /*--------------  market status chart END ------------*/
 
-/*--------------  visitor graph line chart start ------------*/
-if (document.getElementById('visitor_graph')) {
-
-    Highcharts.chart('visitor_graph', {
-        chart: {
-            type: 'areaspline'
-        },
-        title: false,
-        yAxis: {
-            title: false,
-            gridLineColor: '#fbf7f7',
-            gridLineWidth: 1
-        },
-        xAxis: {
-            gridLineColor: '#fbf7f7',
-            gridLineWidth: 1
-        },
-        series: [{
-                name: 'USD',
-                data: [400, 470, 520, 500, 420, 350, 320, 400, 550, 600, 500, 420, 400],
-                fillColor: 'rgba(76, 57, 249, 0.5)',
-                lineColor: 'transparent'
-            },
-            {
-                name: 'BTC',
-                data: [450, 520, 550, 400, 450, 500, 400, 450, 500, 450, 400, 500, 450],
-                fillColor: 'rgba(103, 13, 251, 0.5)',
-                lineColor: 'transparent'
-            }
-        ]
-    });
-}
-/*--------------  END visitor graph line chart start ------------*/
-
 /*-------------- 1 line chart amchart start ------------*/
 if (document.getElementById('amlinechart1')) {
-    var chart = AmCharts.makeChart("amlinechart1", {
+    var chart = renderSrtChart("amlinechart1", {
         "type": "serial",
         "theme": "light",
         "marginRight": 20,
@@ -412,7 +378,7 @@ if (document.getElementById('amlinechart1')) {
         }
     });
 
-    chart.addListener("dataUpdated", zoomChart);
+    chart?.addListener("dataUpdated", zoomChart);
 
     function zoomChart() {
         chart.zoomToDates(new Date(2012, 0, 2), new Date(2012, 0, 13));
@@ -422,7 +388,7 @@ if (document.getElementById('amlinechart1')) {
 
 /*-------------- 2 line chart amchart start ------------*/
 if (document.getElementById('amlinechart2')) {
-    var chart = AmCharts.makeChart("amlinechart2", {
+    var chart = renderSrtChart("amlinechart2", {
         "type": "serial",
         "theme": "light",
         "marginTop": 0,
@@ -649,8 +615,8 @@ if (document.getElementById('amlinechart2')) {
         }
     });
 
-    chart.addListener("rendered", zoomChart);
-    if (chart.zoomChart) {
+    chart?.addListener("rendered", zoomChart);
+    if (chart?.zoomChart) {
         chart.zoomChart();
     }
 
@@ -663,7 +629,7 @@ if (document.getElementById('amlinechart2')) {
 /*-------------- 3 line chart amchart start ------------*/
 if (document.getElementById('amlinechart3')) {
     var chartData = generateChartData();
-    var chart = AmCharts.makeChart("amlinechart3", {
+    var chart = renderSrtChart("amlinechart3", {
         "type": "serial",
         "theme": "light",
         "marginRight": 20,
@@ -719,8 +685,8 @@ if (document.getElementById('amlinechart3')) {
         }
     });
 
-    chart.addListener("rendered", zoomChart);
-    zoomChart();
+    chart?.addListener("rendered", zoomChart);
+    if (chart) zoomChart();
 
     // this method is called when chart is first inited as we listen for "rendered" event
     function zoomChart() {
@@ -758,7 +724,7 @@ if (document.getElementById('amlinechart3')) {
 
 /*-------------- 4 line chart amchart start ------------*/
 if (document.getElementById('amlinechart4')) {
-    var chart = AmCharts.makeChart("amlinechart4", {
+    var chart = renderSrtChart("amlinechart4", {
         "type": "serial",
         "theme": "light",
         "legend": {
@@ -872,7 +838,7 @@ if (document.getElementById('amlinechart4')) {
 
 /*-------------- 5 line chart amchart start ------------*/
 if (document.getElementById('amlinechart5')) {
-    var chart = AmCharts.makeChart("amlinechart5", {
+    var chart = renderSrtChart("amlinechart5", {
         "type": "serial",
         "theme": "light",
         "marginRight": 20,
@@ -966,7 +932,7 @@ if (document.getElementById('amlinechart5')) {
         }
     });
 
-    chart.addListener("dataUpdated", zoomChart);
+    chart?.addListener("dataUpdated", zoomChart);
 
     function zoomChart() {
         chart.zoomToDates(new Date(2012, 2, 2), new Date(2012, 2, 10));
@@ -1228,7 +1194,7 @@ if (document.getElementById('seolinechart4')) {
 
 /*-------------- 10 line chart amchart start ------------*/
 if (document.getElementById('user-statistics')) {
-    var chart = AmCharts.makeChart("user-statistics", {
+    var chart = renderSrtChart("user-statistics", {
         "type": "serial",
         "theme": "light",
         "marginRight": 0,
@@ -1860,7 +1826,7 @@ if (document.getElementById('user-statistics')) {
 /*-------------- 11 line chart amchart start ------------*/
 if (document.getElementById('salesanalytic')) {
 
-    var chart = AmCharts.makeChart("salesanalytic", {
+    var chart = renderSrtChart("salesanalytic", {
         "type": "serial",
         "theme": "light",
         "dataDateFormat": "YYYY-MM-DD",

@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
+    <script src="assets/native-ui/prefs.js"></script>
     <title>Maps - SRTdash Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Interactive map integration using Google Maps.">
+    <meta name="description" content="Explore New York landmarks with a local interactive map and six international map charts.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +16,7 @@
     <link rel="stylesheet" href="assets/css/themify-icons.css">
     <link rel="stylesheet" href="assets/css/metismenujs.min.css">
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
     <!-- amchart css -->
     <link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all" />
     <!-- others css -->
@@ -22,9 +24,13 @@
     <link rel="stylesheet" href="assets/css/default-css.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/native-ui/base.css">
+    <link rel="stylesheet" href="assets/native-ui/template.css">
+    <script src="assets/native-ui/labels.js" defer></script>
+    <script src="assets/native-ui/page.js" defer></script>
 </head>
 
-<body>
+<body class="map-dashboard">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- preloader area start -->
     <div id="preloader">
@@ -348,7 +354,7 @@
                 <div class="row align-items-center">
                     <div class="col-sm-6">
                         <div class="breadcrumbs-area clearfix">
-                            <h1 class="page-title float-start">Dashboard</h1>
+                            <h1 class="page-title float-start">Maps</h1>
                             <ul class="breadcrumbs float-start">
                                 <li><a href="index.html">Home</a></li>
                                 <li><span>Maps</span></li>
@@ -358,7 +364,7 @@
                     <div class="col-sm-6 clearfix">
                         <div class="user-profile float-end">
                             <picture><source srcset="assets/images/author/avatar.avif" type="image/avif"><img class="avatar user-thumb" src="assets/images/author/avatar.png" alt="avatar"></picture>
-                            <h4 class="user-name dropdown-toggle" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
+                            <button type="button" class="user-name dropdown-toggle border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false">Aigars Silkalns <i class="fa-solid fa-angle-down" aria-hidden="true"></i></button>
                             <div class="dropdown-menu user-dropdown">
                                 <a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
                                 <a class="dropdown-item" href="notifications.html"><i class="fa-solid fa-envelope"></i> Inbox <span class="badge rounded-pill bg-primary ms-auto">3</span></a>
@@ -373,6 +379,33 @@
             </div>
             <!-- page title area end -->
             <div class="main-content-inner" id="main-content">
+                <section class="card mt-4" aria-labelledby="office-title">
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                            <div>
+                                <h2 class="header-title mb-1" id="office-title">Lower Manhattan</h2>
+                                <p id="office-summary" role="status">City Hall Park · New York</p>
+                            </div>
+                            <button class="btn btn-primary" type="button" id="office-export">Download locations <i class="ti-download ms-1" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <label for="office-site">Location</label>
+                            <select class="form-select w-auto" id="office-site">
+                                <option value="city">City Hall Park</option>
+                                <option value="trade">One World Trade Center</option>
+                                <option value="pier">Pier 17</option>
+                                <option value="battery">The Battery</option>
+                            </select>
+                            <button type="button" class="btn btn-outline-secondary" id="office-reset">Recenter</button>
+                            <button type="button" class="btn btn-outline-secondary" id="office-all">Show all</button>
+                        </div>
+                        <div id="google_map" class="office-map" role="region" aria-label="Interactive map of Lower Manhattan" aria-describedby="office-summary"></div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 justify-content-between mt-3">
+                            <p class="small" role="status" id="office-layer">Local sketch · Approximate streets</p>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="office-streets">Load OpenStreetMap streets</button>
+                        </div>
+                    </div>
+                </section>
                 <div class="row">
                     <div class="col-xl-6 mt-5">
                         <div class="card">
@@ -419,14 +452,6 @@
                             <div class="card-body">
                                 <h4 class="header-title">Map with dynamic Pie charts</h4>
                                 <div id="mapamchart6"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-12 mt-5">
-                        <div class="card">
-                            <div class="card-body">
-                                <h4 class="header-title">Google Map</h4>
-                                <div id="google_map"></div>
                             </div>
                         </div>
                     </div>
@@ -621,248 +646,9 @@
         </div>
     </div>
     <!-- offset area end -->
-    <!-- maps Resources -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCbeBYsZSDkbIyfUkoIw1Rt38eRQOQQU0o"></script>
-    <script>
-    function initialize() {
-        var e = {
-                zoom: 15,
-                scrollwheel: !1,
-                center: new google.maps.LatLng(40.712764, -74.005667),
-                styles: [{
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#1d2c4d"
-                        }]
-                    },
-                    {
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                                "color": "#8ec3b9"
-                            },
-                            {
-                                "saturation": -100
-                            },
-                            {
-                                "weight": 2
-                            }
-                        ]
-                    },
-                    {
-                        "elementType": "labels.text.stroke",
-                        "stylers": [{
-                            "color": "#1a3646"
-                        }]
-                    },
-                    {
-                        "featureType": "administrative.country",
-                        "elementType": "geometry.stroke",
-                        "stylers": [{
-                            "color": "#4b6878"
-                        }]
-                    },
-                    {
-                        "featureType": "administrative.country",
-                        "elementType": "labels.text",
-                        "stylers": [{
-                                "saturation": 30
-                            },
-                            {
-                                "lightness": -100
-                            }
-                        ]
-                    },
-                    {
-                        "featureType": "administrative.land_parcel",
-                        "elementType": "labels",
-                        "stylers": [{
-                            "visibility": "off"
-                        }]
-                    },
-                    {
-                        "featureType": "administrative.land_parcel",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#64779e"
-                        }]
-                    },
-                    {
-                        "featureType": "administrative.province",
-                        "elementType": "geometry.stroke",
-                        "stylers": [{
-                            "color": "#4b6878"
-                        }]
-                    },
-                    {
-                        "featureType": "landscape.man_made",
-                        "elementType": "geometry.stroke",
-                        "stylers": [{
-                            "color": "#334e87"
-                        }]
-                    },
-                    {
-                        "featureType": "landscape.natural",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#023e58"
-                        }]
-                    },
-                    {
-                        "featureType": "poi",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#283d6a"
-                        }]
-                    },
-                    {
-                        "featureType": "poi",
-                        "elementType": "labels.text",
-                        "stylers": [{
-                            "visibility": "off"
-                        }]
-                    },
-                    {
-                        "featureType": "poi",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#6f9ba5"
-                        }]
-                    },
-                    {
-                        "featureType": "poi",
-                        "elementType": "labels.text.stroke",
-                        "stylers": [{
-                            "color": "#1d2c4d"
-                        }]
-                    },
-                    {
-                        "featureType": "poi.park",
-                        "elementType": "geometry.fill",
-                        "stylers": [{
-                            "color": "#023e58"
-                        }]
-                    },
-                    {
-                        "featureType": "poi.park",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#3C7680"
-                        }]
-                    },
-                    {
-                        "featureType": "road",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#304a7d"
-                        }]
-                    },
-                    {
-                        "featureType": "road",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#98a5be"
-                        }]
-                    },
-                    {
-                        "featureType": "road",
-                        "elementType": "labels.text.stroke",
-                        "stylers": [{
-                            "color": "#1d2c4d"
-                        }]
-                    },
-                    {
-                        "featureType": "road.highway",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#2c6675"
-                        }]
-                    },
-                    {
-                        "featureType": "road.highway",
-                        "elementType": "geometry.stroke",
-                        "stylers": [{
-                            "color": "#255763"
-                        }]
-                    },
-                    {
-                        "featureType": "road.highway",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#b0d5ce"
-                        }]
-                    },
-                    {
-                        "featureType": "road.highway",
-                        "elementType": "labels.text.stroke",
-                        "stylers": [{
-                            "color": "#023e58"
-                        }]
-                    },
-                    {
-                        "featureType": "road.local",
-                        "elementType": "labels",
-                        "stylers": [{
-                            "visibility": "off"
-                        }]
-                    },
-                    {
-                        "featureType": "transit",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#98a5be"
-                        }]
-                    },
-                    {
-                        "featureType": "transit",
-                        "elementType": "labels.text.stroke",
-                        "stylers": [{
-                            "color": "#1d2c4d"
-                        }]
-                    },
-                    {
-                        "featureType": "transit.line",
-                        "elementType": "geometry.fill",
-                        "stylers": [{
-                            "color": "#283d6a"
-                        }]
-                    },
-                    {
-                        "featureType": "transit.station",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#3a4762"
-                        }]
-                    },
-                    {
-                        "featureType": "water",
-                        "elementType": "geometry",
-                        "stylers": [{
-                            "color": "#0e1626"
-                        }]
-                    },
-                    {
-                        "featureType": "water",
-                        "elementType": "geometry.fill",
-                        "stylers": [{
-                            "color": "#0e0e26"
-                        }]
-                    },
-                    {
-                        "featureType": "water",
-                        "elementType": "labels.text.fill",
-                        "stylers": [{
-                            "color": "#4e6d70"
-                        }]
-                    }
-                ]
-            },
-
-            l = new google.maps.Map(document.getElementById("google_map"), e);
-        new google.maps.Marker({ position: l.getCenter(), animation: google.maps.Animation.BOUNCE, map: l })
-    }
-
-    google.maps.event.addDomListener(window, 'load', initialize);
-    </script>
+    <!-- The local sketch needs no Google Maps script or credentials. -->
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
+    <script src="assets/js/office-map.js"></script>
     <!-- bootstrap 5 js -->
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/swiper-bundle.min.js"></script>
@@ -878,16 +664,23 @@
     <script src="https://www.amcharts.com/lib/3/plugins/export/export.min.js"></script>
     <script src="https://www.amcharts.com/lib/3/themes/light.js"></script>
     <!-- maps js -->
-    <script src="assets/js/maps.js"></script>
-    <script src="assets/js/scripts.js"></script>
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-XXXXXXXXXX");
+        if (window.AmCharts && window.AmCharts.makeChart) {
+            const charts = document.createElement('script');
+            charts.src = 'assets/js/maps.js';
+            document.body.append(charts);
+        } else {
+            for (const panel of document.querySelectorAll('[id^="mapamchart"]')) {
+                panel.style.height = 'auto';
+                panel.textContent = 'This example needs the AmCharts library. ';
+                const link = document.createElement('a');
+                link.href = '#office-title';
+                link.textContent = 'Open local map';
+                panel.append(link);
+            }
+        }
     </script>
+    <script src="assets/js/scripts.js"></script>
 </body>
 
 </html>

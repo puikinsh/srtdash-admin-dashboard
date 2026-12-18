@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <script src="assets/native-ui/prefs.js"></script>
     <title>Pagination - SRTdash Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Pagination component styles with sizing and alignment options.">
@@ -22,6 +23,10 @@
     <link rel="stylesheet" href="assets/css/default-css.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/native-ui/base.css">
+    <link rel="stylesheet" href="assets/native-ui/template.css">
+    <script src="assets/native-ui/labels.js" defer></script>
+    <script src="assets/native-ui/page.js" defer></script>
 </head>
 
 <body>
@@ -358,7 +363,7 @@
                     <div class="col-sm-6 clearfix">
                         <div class="user-profile float-end">
                             <picture><source srcset="assets/images/author/avatar.avif" type="image/avif"><img class="avatar user-thumb" src="assets/images/author/avatar.png" alt="avatar"></picture>
-                            <h4 class="user-name dropdown-toggle" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
+                            <h4 class="user-name dropdown-toggle" translate="no" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
                             <div class="dropdown-menu user-dropdown">
                                 <a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
                                 <a class="dropdown-item" href="notifications.html"><i class="fa-solid fa-envelope"></i> Inbox <span class="badge rounded-pill bg-primary ms-auto">3</span></a>
@@ -767,14 +772,6 @@
     <script src="assets/js/metismenujs.min.js"></script>
 
     <script src="assets/js/scripts.js"></script>
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-XXXXXXXXXX");
-    </script>
 </body>
 
 </html>

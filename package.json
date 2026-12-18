@@ -1,0 +1,8 @@
+{
+  "name": "srtdash-static",
+  "version": "2.2.0",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix browser-tests test"
+  }
+}
