@@ -393,9 +393,6 @@
     #mapamchart6 {
         height: 300px;
     }
-    #google_map {
-        height: 400px;
-    }
 
     /* login page */
     .ptb--100 {
@@ -528,9 +525,6 @@
     #mapamchart5,
     #mapamchart6 {
         height: 300px;
-    }
-    #google_map {
-        height: 400px;
     }
 
     /* horizontal header dashboard */
@@ -813,9 +807,6 @@
     #mapamchart6 {
         height: 200px;
     }
-    #google_map {
-        height: 300px;
-    }
 
     /* invoice */
     .invoice-date {
@@ -868,5 +859,131 @@
     }
     .data-tables .datatable-container {
         overflow-x: auto;
+    }
+}
+
+/* Compact two-row header on the market and map dashboards. */
+@media (max-width: 575px) {
+    :is(.market-dashboard, .map-dashboard) .header-area {
+        padding: 10px 15px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .header-area .row,
+    :is(.market-dashboard, .map-dashboard) .page-title-area .row {
+        --bs-gutter-x: 0;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .header-area .row > div:first-child {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .sbar_collapsed .nav-btn {
+        margin: 0;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .search-box {
+        width: min(100%, 200px);
+        min-width: 0;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .search-box input {
+        width: 100%;
+        padding: 0 30px 0 12px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .search-box form i {
+        right: 12px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .header-area .row > div:last-child,
+    :is(.market-dashboard, .map-dashboard) .page-title-area .row > div {
+        width: auto;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .notification-area {
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .notification-area > li {
+        margin: 0 0 0 clamp(12px, 4vw, 22px);
+    }
+
+    :is(.market-dashboard, .map-dashboard) .notification-area > li > i {
+        font-size: 19px;
+        color: var(--text-medium);
+    }
+
+    :is(.market-dashboard, .map-dashboard) .notification-area .notify-box {
+        position: fixed !important;
+        inset: 56px 10px auto auto !important;
+        transform: none !important;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .page-title-area {
+        padding: 8px 15px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .page-title {
+        font-size: 19px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .breadcrumbs,
+    :is(.market-dashboard, .map-dashboard) .notification-area #full-view,
+    :is(.market-dashboard, .map-dashboard) .notification-area #full-view-exit {
+        display: none;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .user-profile {
+        margin: 0;
+        padding: 6px 10px;
+        border-radius: 6px;
+        flex-wrap: nowrap;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .user-profile img.avatar {
+        width: 28px;
+        height: 28px;
+        margin-right: 6px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .user-name {
+        font-size: 13px;
+        padding: 0;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .user-name i {
+        font-size: 14px;
+        margin-left: 4px;
+    }
+
+    :is(.market-dashboard, .map-dashboard) .user-profile .user-dropdown {
+        width: 240px;
+    }
+
+    .map-dashboard .office-district.river-label {
+        display: none;
+    }
+
+    .market-dashboard .s-report-title {
+        margin-bottom: 12px;
+    }
+
+    .market-dashboard .s-report-inner {
+        padding-top: 16px;
+        padding-left: 16px;
+    }
+
+    .market-dashboard .single-report.mb-xs-30 {
+        margin-bottom: 16px;
     }
 }

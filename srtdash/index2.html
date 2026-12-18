@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <script src="assets/native-ui/prefs.js"></script>
     <title>srtdash - Ecommerce Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ecommerce dashboard with order tracking, revenue charts, and customer activity overview.">
@@ -15,13 +16,15 @@
     <link rel="stylesheet" href="assets/css/themify-icons.css">
     <link rel="stylesheet" href="assets/css/metismenujs.min.css">
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-    <!-- amchart css -->
-    <link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all" />
     <!-- others css -->
     <link rel="stylesheet" href="assets/css/typography.css">
     <link rel="stylesheet" href="assets/css/default-css.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/native-ui/base.css">
+    <link rel="stylesheet" href="assets/native-ui/template.css">
+    <script src="assets/native-ui/labels.js" defer></script>
+    <script src="assets/native-ui/page.js" defer></script>
 </head>
 
 <body>
@@ -358,7 +361,7 @@
                     <div class="col-sm-6 clearfix">
                         <div class="user-profile float-end">
                             <picture><source srcset="assets/images/author/avatar.avif" type="image/avif"><img class="avatar user-thumb" src="assets/images/author/avatar.png" alt="avatar"></picture>
-                            <h4 class="user-name dropdown-toggle" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
+                            <h4 class="user-name dropdown-toggle" translate="no" data-bs-toggle="dropdown">Aigars Silkalns <i class="fa-solid fa-angle-down"></i></h4>
                             <div class="dropdown-menu user-dropdown">
                                 <a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
                                 <a class="dropdown-item" href="notifications.html"><i class="fa-solid fa-envelope"></i> Inbox <span class="badge rounded-pill bg-primary ms-auto">3</span></a>
@@ -379,12 +382,13 @@
                         <div class="col-xl-3 col-ml-3 col-md-6 mt-5">
                             <div class="single-report">
                                 <div class="s-sale-inner pt--30 mb-3">
-                                    <div class="s-report-title d-flex justify-content-between">
-                                        <h4 class="header-title mb-0">Product Sold</h4>
-                                        <select class="custome-select border-0 pe-3">
-                                            <option selected="">Last 7 Days</option>
-                                            <option value="0">Last 7 Days</option>
-                                        </select>
+                                    <div class="s-report-title d-flex align-items-center flex-wrap gap-2 justify-content-between">
+                                        <h4 class="header-title mb-0">Products sold</h4>
+                                        <select class="form-select form-select-sm w-auto" aria-label="Products sold period">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="3">Last 3 days</option>
+                                        <option value="10">All 10 days</option>
+                                    </select>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales4" height="100"></canvas>
@@ -393,12 +397,13 @@
                         <div class="col-xl-3 col-ml-3 col-md-6 mt-5">
                             <div class="single-report">
                                 <div class="s-sale-inner pt--30 mb-3">
-                                    <div class="s-report-title d-flex justify-content-between">
+                                    <div class="s-report-title d-flex align-items-center flex-wrap gap-2 justify-content-between">
                                         <h4 class="header-title mb-0">Gross Profit</h4>
-                                        <select class="custome-select border-0 pe-3">
-                                            <option selected="">Last 7 Days</option>
-                                            <option value="0">Last 7 Days</option>
-                                        </select>
+                                        <select class="form-select form-select-sm w-auto" aria-label="Gross profit period">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="3">Last 3 days</option>
+                                        <option value="10">All 10 days</option>
+                                    </select>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales5" height="100"></canvas>
@@ -407,12 +412,13 @@
                         <div class="col-xl-3 col-ml-3 col-md-6  mt-5">
                             <div class="single-report">
                                 <div class="s-sale-inner pt--30 mb-3">
-                                    <div class="s-report-title d-flex justify-content-between">
+                                    <div class="s-report-title d-flex align-items-center flex-wrap gap-2 justify-content-between">
                                         <h4 class="header-title mb-0">Orders</h4>
-                                        <select class="custome-select border-0 pe-3">
-                                            <option selected="">Last 7 Days</option>
-                                            <option value="0">Last 7 Days</option>
-                                        </select>
+                                        <select class="form-select form-select-sm w-auto" aria-label="Orders period">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="3">Last 3 days</option>
+                                        <option value="10">All 10 days</option>
+                                    </select>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales6" height="100"></canvas>
@@ -421,12 +427,13 @@
                         <div class="col-xl-3 col-ml-3 col-md-6 mt-5">
                             <div class="single-report">
                                 <div class="s-sale-inner pt--30 mb-3">
-                                    <div class="s-report-title d-flex justify-content-between">
-                                        <h4 class="header-title mb-0">New Coustomers</h4>
-                                        <select class="custome-select border-0 pe-3">
-                                            <option selected="">Last 7 Days</option>
-                                            <option value="0">Last 7 Days</option>
-                                        </select>
+                                    <div class="s-report-title d-flex align-items-center flex-wrap gap-2 justify-content-between">
+                                        <h4 class="header-title mb-0">New customers</h4>
+                                        <select class="form-select form-select-sm w-auto" aria-label="New customers period">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="3">Last 3 days</option>
+                                        <option value="10">All 10 days</option>
+                                    </select>
                                     </div>
                                 </div>
                                 <canvas id="coin_sales7" height="100"></canvas>
@@ -438,83 +445,92 @@
                 <!-- visitor graph area start -->
                 <div class="card mt-5">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between mb-5">
-                            <h4 class="header-title mb-0">Visitor Graph</h4>
-                            <select class="custome-select border-0 pe-3">
-                                <option selected="">Last 7 Days</option>
-                                <option value="0">Last 7 Days</option>
-                            </select>
+                        <div class="d-flex flex-wrap gap-2 justify-content-between mb-5">
+                            <h4 class="header-title mb-0">Store visitors</h4>
+                            <select class="form-select form-select-sm w-auto" aria-label="Store visitors period" id="store-period">
+                                <option value="7">Last 7 days</option>
+                                <option value="3">Last 3 days</option>
+                                <option value="13">All 13 days</option>
+                                    </select>
                         </div>
-                        <div id="visitor_graph"></div>
+                        <div id="visitor_graph"><canvas id="store-visitors" role="img" aria-label="New and returning visitors by day"></canvas></div>
                     </div>
                 </div>
                 <!-- visitor graph area end -->
                 <!-- order list area start -->
                 <div class="card mt-5">
                     <div class="card-body">
-                        <h4 class="header-title">Todays Order List</h4>
+                        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                            <h4 class="header-title mb-0">Today's orders</h4>
+                            <span class="small text-muted me-auto" id="order-count" role="status"></span>
+                            <select class="form-select form-select-sm w-auto" aria-label="Order status" id="order-status">
+                                <option value="">All statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Shipped">Shipped</option>
+                            </select>
+                        </div>
                         <div class="table-responsive">
                             <table class="dbkit-table">
-                                <tbody>
-                                    <tr class="heading-td">
-                                        <td>Product Name</td>
-                                        <td>Product Code</td>
-                                        <td>Order Status</td>
-                                        <td>Client Number</td>
-                                        <td>Zip Code</td>
-                                        <td>View Order</td>
+                                <thead>
+                                    <tr class="heading-td"><th>Product</th><th>Order</th><th>Status</th><th>Amount</th><th>Action</th></tr>
+                                </thead>
+                                <tbody id="store-orders">
+                                    <tr data-order="S-1701" data-initial="Pending">
+                                        <td>Polarized sunglasses</td>
+                                        <td>S-1701</td>
+                                        <td>Pending</td>
+                                        <td>$56</td>
+                                        <td><button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit order S-1701">Edit</button></td>
                                     </tr>
-                                    <tr>
-                                        <td>Ladis Sunglass</td>
-                                        <td>#894750374</td>
-                                        <td><span class="pending_dot">Pending</span></td>
-                                        <td>01976 74 92 00</td>
-                                        <td>9241</td>
-                                        <td>View Order</td>
+                                    <tr data-order="S-1702" data-initial="Shipped">
+                                        <td>Trail shoes</td>
+                                        <td>S-1702</td>
+                                        <td>Shipped</td>
+                                        <td>$82</td>
+                                        <td><button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit order S-1702">Edit</button></td>
                                     </tr>
-                                    <tr>
-                                        <td>Ladis Sunglass</td>
-                                        <td>#894750374</td>
-                                        <td><span class="shipment_dot">Shipment</span></td>
-                                        <td>01976 74 92 00</td>
-                                        <td>9241</td>
-                                        <td>View Order</td>
+                                    <tr data-order="S-1703" data-initial="Pending">
+                                        <td>Weekender bag</td>
+                                        <td>S-1703</td>
+                                        <td>Pending</td>
+                                        <td>$125</td>
+                                        <td><button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit order S-1703">Edit</button></td>
                                     </tr>
-                                    <tr>
-                                        <td>Ladis Sunglass</td>
-                                        <td>#894750374</td>
-                                        <td><span class="pending_dot">Pending</span></td>
-                                        <td>01976 74 92 00</td>
-                                        <td>9241</td>
-                                        <td>View Order</td>
+                                    <tr data-order="S-1704" data-initial="Confirmed">
+                                        <td>Linen shirt</td>
+                                        <td>S-1704</td>
+                                        <td>Confirmed</td>
+                                        <td>$34</td>
+                                        <td><button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit order S-1704">Edit</button></td>
                                     </tr>
-                                    <tr>
-                                        <td>Ladis Sunglass</td>
-                                        <td>#894750374</td>
-                                        <td><span class="confirmed _dot">Confirmed </span></td>
-                                        <td>01976 74 92 00</td>
-                                        <td>9241</td>
-                                        <td>View Order</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ladis Sunglass</td>
-                                        <td>#894750374</td>
-                                        <td><span class="pending_dot">Pending</span></td>
-                                        <td>01976 74 92 00</td>
-                                        <td>9241</td>
-                                        <td>View Order</td>
+                                    <tr data-order="S-1705" data-initial="Pending">
+                                        <td>Canvas backpack</td>
+                                        <td>S-1705</td>
+                                        <td>Pending</td>
+                                        <td>$65</td>
+                                        <td><button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit order S-1705">Edit</button></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="pagination_area float-end mt-5">
-                            <ul>
-                                <li><a href="#"><i class="fa-solid fa-chevron-left"></i></a></li>
-                                <li><a href="#">1</a></li>
-                                <li><a href="#">2</a></li>
-                                <li><a href="#"><i class="fa-solid fa-chevron-right"></i></a></li>
-                            </ul>
-                        </div>
+                        <dialog id="order-details" aria-labelledby="order-title" class="border-0 rounded-3 shadow p-4 m-auto">
+                            <form>
+                                <h2 class="h5" id="order-title">Order details</h2>
+                                <p class="mb-3"></p>
+                                <label for="update-status">Order status</label>
+                                <select class="form-select mt-1" id="update-status">
+                                    <option value="Pending">Pending</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Shipped">Shipped</option>
+                                </select>
+                                <small class="d-block text-muted mt-2">Demo changes stay in this browser.</small>
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="button" class="btn btn-light">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                </div>
+                            </form>
+                        </dialog>
                     </div>
                 </div>
                 <!-- order list area end -->
@@ -524,61 +540,25 @@
                         <div class="card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between mb-4">
-                                    <h4 class="header-title mb-0">Product Slod</h4>
-                                    <select class="custome-select border-0 pe-3">
-                                        <option selected="">Today</option>
-                                        <option value="0">Last 7 Days</option>
+                                    <h4 class="header-title mb-0">Product sales</h4>
+                                    <select class="form-select form-select-sm w-auto" id="sold-period" aria-label="Sales period">
+                                        <option value="day">Today</option>
+                                        <option value="week">Last 7 days</option>
                                     </select>
                                 </div>
                                 <div class="table-responsive">
                                     <table class="dbkit-table">
-                                        <tbody>
-                                            <tr class="heading-td">
-                                                <td>Product Name</td>
-                                                <td>Revenue</td>
-                                                <td>Sold</td>
-                                                <td>Discount</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ladis Sunglass</td>
-                                                <td>$56</td>
-                                                <td>$160</td>
-                                                <td>$20</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ladis Sunglass</td>
-                                                <td>$26</td>
-                                                <td>$500</td>
-                                                <td>$20</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ladis Sunglass</td>
-                                                <td>$26</td>
-                                                <td>$500</td>
-                                                <td>$20</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ladis Sunglass</td>
-                                                <td>$56</td>
-                                                <td>$250</td>
-                                                <td>$10</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Ladis Sunglass</td>
-                                                <td>$56</td>
-                                                <td>$125</td>
-                                                <td>$50</td>
-                                            </tr>
+                                        <thead>
+                                            <tr class="heading-td"><th>Product</th><th>Revenue</th><th>Sold</th><th>Discount</th></tr>
+                                        </thead>
+                                        <tbody id="product-sales">
+                                            <tr data-day="56,1,0" data-week="158,3,10"><td>Polarized sunglasses</td><td>$56</td><td>1</td><td>$0</td></tr>
+                                            <tr data-day="82,1,0" data-week="318,4,10"><td>Trail shoes</td><td>$82</td><td>1</td><td>$0</td></tr>
+                                            <tr data-day="125,1,0" data-week="615,5,10"><td>Weekender bag</td><td>$125</td><td>1</td><td>$0</td></tr>
+                                            <tr data-day="34,1,0" data-week="194,6,10"><td>Linen shirt</td><td>$34</td><td>1</td><td>$0</td></tr>
+                                            <tr data-day="65,1,0" data-week="445,7,10"><td>Canvas backpack</td><td>$65</td><td>1</td><td>$0</td></tr>
                                         </tbody>
                                     </table>
-                                </div>
-                                <div class="pagination_area float-end mt-5">
-                                    <ul>
-                                        <li><a href="#"><i class="fa-solid fa-chevron-left"></i></a></li>
-                                        <li><a href="#">1</a></li>
-                                        <li><a href="#">2</a></li>
-                                        <li><a href="#"><i class="fa-solid fa-chevron-right"></i></a></li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -591,9 +571,10 @@
                                 <div class="d-sm-flex flex-wrap justify-content-between mb-4 align-items-center">
                                     <h4 class="header-title mb-0">Team Member</h4>
                                     <form class="team-search">
-                                        <input type="text" name="search" placeholder="Search Here">
+                                        <input type="text" name="search" aria-label="Find team members" placeholder="Find name or role">
                                     </form>
                                 </div>
+                                <p id="empty-team" role="status" hidden>No matching team members</p>
                                 <div class="member-box">
                                     <div class="s-member">
                                         <div class="media align-items-center">
@@ -602,8 +583,8 @@
                                                 <p>Amir Hamza</p><span>Manager</span>
                                             </div>
                                             <div class="tm-social">
-                                                <a href="#"><i class="fa-solid fa-phone"></i></a>
-                                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                                                <a href="chat.html" aria-label="Open team chat"><i class="fa-solid fa-comments"></i></a>
+                                                <a href="email.html?compose=1" aria-label="Compose a message"><i class="fa-solid fa-envelope"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -614,8 +595,8 @@
                                                 <p>Anamul Kabir</p><span>UI design</span>
                                             </div>
                                             <div class="tm-social">
-                                                <a href="#"><i class="fa-solid fa-phone"></i></a>
-                                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                                                <a href="chat.html" aria-label="Open team chat"><i class="fa-solid fa-comments"></i></a>
+                                                <a href="email.html?compose=1" aria-label="Compose a message"><i class="fa-solid fa-envelope"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -626,8 +607,8 @@
                                                 <p>Animesh Mondol</p><span>UI design</span>
                                             </div>
                                             <div class="tm-social">
-                                                <a href="#"><i class="fa-solid fa-phone"></i></a>
-                                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                                                <a href="chat.html" aria-label="Open team chat"><i class="fa-solid fa-comments"></i></a>
+                                                <a href="email.html?compose=1" aria-label="Compose a message"><i class="fa-solid fa-envelope"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -638,8 +619,8 @@
                                                 <p>Faruk Hasan</p><span>UI design</span>
                                             </div>
                                             <div class="tm-social">
-                                                <a href="#"><i class="fa-solid fa-phone"></i></a>
-                                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                                                <a href="chat.html" aria-label="Open team chat"><i class="fa-solid fa-comments"></i></a>
+                                                <a href="email.html?compose=1" aria-label="Compose a message"><i class="fa-solid fa-envelope"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -650,8 +631,8 @@
                                                 <p>Sagor Chandra</p><span>Motion Designer</span>
                                             </div>
                                             <div class="tm-social">
-                                                <a href="#"><i class="fa-solid fa-phone"></i></a>
-                                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                                                <a href="chat.html" aria-label="Open team chat"><i class="fa-solid fa-comments"></i></a>
+                                                <a href="email.html?compose=1" aria-label="Compose a message"><i class="fa-solid fa-envelope"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -857,32 +838,10 @@
     <script src="assets/js/metismenujs.min.js"></script>
 
     <!-- Chart.js 4 -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
-    <!-- Highcharts 12.5.0 -->
-    <script src="https://cdn.jsdelivr.net/npm/highcharts@13.1.1/highcharts.js"></script>
-    <!-- ZingChart 2.9.16 -->
-    <script src="https://cdn.zingchart.com/2.9.16-1/zingchart.min.js"></script>
-    <script>
-    if (typeof zingchart !== "undefined") {
-        zingchart.MODULESDIR = "https://cdn.zingchart.com/2.9.16-1/modules/";
-        ZC.LICENSE = ["569d52cefae586f634c54f86dc99e6a9", "ee6b7db5b51705a13dc2339db3edaf6d"];
-    }
-    </script>
-    <!-- all line chart activation -->
-    <script src="assets/js/line-chart.js"></script>
-    <!-- all bar chart activation -->
+    <script src="assets/js/chart.umd.min.js"></script>
     <script src="assets/js/bar-chart.js"></script>
-    <!-- all pie chart -->
-    <script src="assets/js/pie-chart.js"></script>
     <script src="assets/js/scripts.js"></script>
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-XXXXXXXXXX");
-    </script>
+    <script src="assets/js/commerce.js"></script>
 </body>
 
 </html>

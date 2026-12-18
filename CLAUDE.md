@@ -64,7 +64,7 @@ GA4 tracking snippet
 1. `bootstrap.bundle.min.js` (includes Popper)
 2. `metismenujs.min.js`
 3. `swiper-bundle.min.js`
-4. Page-specific chart JS (CDN: Chart.js 4.6.1, Highcharts 13.1.1, ZingChart 2.9.16, AmCharts)
+4. Page-specific chart JS (local Chart.js 4.6.3, CDN for Highcharts 13.1.1, ZingChart 2.9.16, AmCharts)
 5. `scripts.js` — Main app logic (vanilla JS IIFE)
 
 ### Key JS Behaviors (scripts.js)
@@ -94,7 +94,8 @@ Each chart file initializes hardcoded demo data — no API calls. Guard clauses 
 - `bar-chart.js` — Chart.js 4 bar charts + AmCharts + Highcharts
 - `line-chart.js` — Chart.js 4, Highcharts, ZingChart, AmCharts line charts
 - `pie-chart.js` — Chart.js 4 doughnut, ZingChart, AmCharts, Highcharts pie charts
-- `maps.js` — Google Maps integration
+- `maps.js` — AmCharts world maps and the SEO dashboard map
+- `office-map.js` — Leaflet landmark picker, local sketch and optional OpenStreetMap layer. Keep coordinates in sync with the location options in `maps.html`. Preserve the local fallback, tile attribution and explicit opt-in for remote tiles.
 
 ### Images
 
@@ -112,9 +113,10 @@ All images use `<picture>` elements with AVIF sources and JPG/PNG fallback:
 | ------- | ------- | ------ |
 | Bootstrap | 5.3.9 | Vendor (bundle) |
 | MetisMenuJS | 1.4.0 | Vendor |
-| Swiper | 14.4.0 | Vendor |
+| Swiper | 14.5.0 | Vendor |
 | Simple-DataTables | 10.x | CDN |
-| Chart.js | 4.6.1 | CDN |
+| Chart.js | 4.6.3 | Vendor |
+| Leaflet | 1.9.4 | Vendor |
 | Highcharts | 13.1.1 | CDN |
 | ZingChart | 2.9.16 | CDN |
 | Font Awesome | 7.3.1 Free | Vendor |

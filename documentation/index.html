@@ -96,7 +96,7 @@
                         </div>
                         <div class="doc-card">
                             <strong>Accessible &amp; SEO-ready</strong>
-                            <small>Skip links, ARIA labels, semantic HTML, unique meta tags per page, GA4 ready</small>
+                            <small>Skip links, ARIA labels, semantic HTML, unique meta tags per page, optional analytics</small>
                         </div>
                     </div>
 
@@ -195,7 +195,9 @@ python3 -m http.server 8000
 &#9474;   &#9474;   &#9500;&#9472;&#9472; bar-chart.js            <span style="color:#64748b">&#8592; Bar chart configurations</span>
 &#9474;   &#9474;   &#9500;&#9472;&#9472; line-chart.js           <span style="color:#64748b">&#8592; Line chart configurations</span>
 &#9474;   &#9474;   &#9500;&#9472;&#9472; pie-chart.js            <span style="color:#64748b">&#8592; Pie/doughnut chart configurations</span>
-&#9474;   &#9474;   &#9492;&#9472;&#9472; maps.js                 <span style="color:#64748b">&#8592; Google Maps integration</span>
+&#9474;   &#9474;   &#9500;&#9472;&#9472; maps.js                 <span style="color:#64748b">&#8592; AmCharts world maps</span>
+&#9474;   &#9474;   &#9492;&#9472;&#9472; office-map.js           <span style="color:#64748b">&#8592; Leaflet landmark picker</span>
+&#9474;   &#9500;&#9472;&#9472; vendor/leaflet/                  <span style="color:#64748b">&#8592; Local map library and license</span>
 &#9474;   &#9500;&#9472;&#9472; fonts/                           <span style="color:#64748b">&#8592; Themify icon font files</span>
 &#9474;   &#9500;&#9472;&#9472; webfonts/                        <span style="color:#64748b">&#8592; Font Awesome WOFF2 files</span>
 &#9474;   &#9492;&#9472;&#9472; images/
@@ -420,7 +422,7 @@ python3 -m http.server 8000
                             <tr><td>4</td><td>Chart libraries (page-specific)</td><td>CDN</td></tr>
                             <tr><td>5</td><td>Chart initialization files</td><td>Local</td></tr>
                             <tr><td>6</td><td><code>scripts.js</code></td><td>Local — core app logic</td></tr>
-                            <tr><td>7</td><td>Google Analytics 4</td><td>CDN</td></tr>
+                            <tr><td>7</td><td>Google Analytics 4</td><td>Optional</td></tr>
                         </tbody>
                     </table>
 
@@ -471,6 +473,11 @@ python3 -m http.server 8000
                         <strong>Safe CDN loading</strong>
                         Chart files use <code>typeof library !== 'undefined'</code> guard clauses. If a CDN script isn't loaded on a page, the chart simply won't initialize — no errors.
                     </div>
+
+                    <h3>Interactive maps</h3>
+                    <p>Open <a href="../srtdash/maps.html">Maps</a> and pick a landmark from the location menu or select a numbered marker. Press <strong>Show all</strong> to fit all four locations in the map. Press <strong>Recenter</strong> to zoom back to your selection.</p>
+                    <p>The local Leaflet sketch shows approximate streets without an API key. <strong>Load OpenStreetMap streets</strong> requests street tiles online. If tiles are unavailable, the sketch returns. For a production site, configure a suitable tile service and its attribution in <code>assets/js/office-map.js</code>.</p>
+                    <p>Open <a href="../srtdash/maps.html">Maps</a> for the offline sketch, landmark selector and location export. The six AmCharts examples require online scripts.</p>
 
                     <h2>Color Palette (Charts)</h2>
                     <p>The ICO dashboard charts use a unified, harmonious color palette:</p>
@@ -548,7 +555,7 @@ python3 -m http.server 8000
                         <div class="doc-card"><strong>settings.html</strong><small>Account settings</small></div>
                         <div class="doc-card"><strong>invoice.html</strong><small>Invoice summary</small></div>
                         <div class="doc-card"><strong>pricing.html</strong><small>Pricing table</small></div>
-                        <div class="doc-card"><strong>maps.html</strong><small>Google Maps integration</small></div>
+                        <div class="doc-card"><strong>maps.html</strong><small>Leaflet landmarks and AmCharts world maps</small></div>
                     </div>
 
                     <h2>Authentication</h2>
@@ -593,14 +600,14 @@ python3 -m http.server 8000
                             </tr>
                             <tr>
                                 <td><strong>Swiper</strong></td>
-                                <td><span class="doc-badge doc-badge-blue">14.4.0</span></td>
+                                <td><span class="doc-badge doc-badge-blue">14.5.0</span></td>
                                 <td>Vendor</td>
                                 <td>Touch slider / carousel</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <h2>Chart Libraries</h2>
+                    <h2>Chart and Map Libraries</h2>
                     <table class="doc-table">
                         <thead>
                             <tr><th>Library</th><th>Version</th><th>Source</th><th>Used On</th></tr>
@@ -608,9 +615,15 @@ python3 -m http.server 8000
                         <tbody>
                             <tr>
                                 <td><strong>Chart.js</strong></td>
-                                <td><span class="doc-badge doc-badge-green">4.6.1</span></td>
-                                <td>CDN</td>
+                                <td><span class="doc-badge doc-badge-green">4.6.3</span></td>
+                                <td>Local</td>
                                 <td>All dashboards, chart showcase pages</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Leaflet</strong></td>
+                                <td><span class="doc-badge doc-badge-green">1.9.4</span></td>
+                                <td>Local</td>
+                                <td>Lower Manhattan map</td>
                             </tr>
                             <tr>
                                 <td><strong>Highcharts</strong></td>
@@ -668,7 +681,7 @@ python3 -m http.server 8000
                                 <td><strong>Google Analytics 4</strong></td>
                                 <td>&mdash;</td>
                                 <td>CDN</td>
-                                <td>All pages (replace <code>G-XXXXXXXXXX</code> with your ID)</td>
+                                <td>Off by default</td>
                             </tr>
                         </tbody>
                     </table>
@@ -709,13 +722,13 @@ python3 -m http.server 8000
                     <h2>Adding Chart Libraries</h2>
                     <p>Chart CDN scripts are loaded only on pages that need them. To add charts to a new page:</p>
 <pre><code>&lt;!-- Add before scripts.js --&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/chart.umd.min.js"&gt;&lt;/script&gt;
 &lt;script src="assets/js/line-chart.js"&gt;&lt;/script&gt;
 &lt;script src="assets/js/pie-chart.js"&gt;&lt;/script&gt;</code></pre>
                     <p>Guard clauses in each chart file prevent errors when canvas elements don't exist on the page.</p>
 
                     <h2>Google Analytics</h2>
-                    <p>Every page includes a GA4 tracking snippet at the bottom. Replace the placeholder ID with your actual tracking ID:</p>
+                    <p>The template ships without analytics. If you choose to enable GA4, use your own tracking ID and follow your consent requirements.</p>
 <pre><code>&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR-ID"&gt;&lt;/script&gt;
 &lt;script&gt;
     window.dataLayer = window.dataLayer || [];

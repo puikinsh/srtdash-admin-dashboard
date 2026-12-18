@@ -10,7 +10,7 @@ if (document.getElementById('coin-distribution-chart')) {
             var height = chart.height;
             ctx.save();
             ctx.font = '700 17px Poppins, sans-serif';
-            ctx.fillStyle = '#1e293b';
+            ctx.fillStyle = document.documentElement.dataset.legacyTheme === 'dark' ? '#edf2fb' : '#1e293b';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('340 Coin', width / 2, height / 2 - 10);
@@ -69,7 +69,7 @@ if (document.getElementById('coin-distribution-chart')) {
 
 /*-------------- 1 Pie chart amchart start ------------*/
 if (document.getElementById('ampiechart1')) {
-    var chart = AmCharts.makeChart("ampiechart1", {
+    var chart = renderSrtChart("ampiechart1", {
         "type": "pie",
         "labelRadius": -35,
         "labelText": "[[percents]]%",
@@ -101,7 +101,7 @@ if (document.getElementById('ampiechart1')) {
 
 /*-------------- 2 Pie chart amchart start ------------*/
 if (document.getElementById('ampiechart2')) {
-    var chart = AmCharts.makeChart("ampiechart2", {
+    var chart = renderSrtChart("ampiechart2", {
         "type": "pie",
         "theme": "light",
         "labelRadius": -65,
@@ -183,7 +183,7 @@ function generateChartData() {
 }
 
 if (document.getElementById('ampiechart3')) {
-    AmCharts.makeChart("ampiechart3", {
+    renderSrtChart("ampiechart3", {
         "type": "pie",
         "theme": "light",
         "labelRadius": -35,
@@ -224,7 +224,7 @@ if (document.getElementById('ampiechart3')) {
 
 /*-------------- 4 Pie chart highcharts start ------------*/
 if (document.getElementById('highpiechart4')) {
-    var pieColors = (function() {
+    var pieColors = window.Highcharts && (function() {
         var colors = [],
             base = Highcharts.getOptions().colors[0],
             i;
@@ -238,7 +238,7 @@ if (document.getElementById('highpiechart4')) {
     }());
 
     // Build the chart
-    Highcharts.chart('highpiechart4', {
+    renderSrtChart('highpiechart4', {
         chart: {
             plotBackgroundColor: null,
             plotBorderWidth: null,
@@ -283,7 +283,7 @@ if (document.getElementById('highpiechart4')) {
 
 /*-------------- 5 Pie chart highcharts start ------------*/
 if (document.getElementById('highpiechart5')) {
-    Highcharts.chart('highpiechart5', {
+    renderSrtChart('highpiechart5', {
         chart: {
             plotBackgroundColor: null,
             plotBorderWidth: null,
@@ -304,7 +304,7 @@ if (document.getElementById('highpiechart5')) {
                     enabled: false,
                     format: '<b>{point.name}</b>: {point.percentage:.1f} %',
                     style: {
-                        color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || '#444',
+                        color: window.Highcharts?.theme?.contrastTextColor || '#444',
                         "textOutline": ""
                     }
                 }
@@ -333,7 +333,7 @@ if (document.getElementById('highpiechart5')) {
 
 /*-------------- 6 Pie chart highcharts start ------------*/
 if (document.getElementById('highpiechart6')) {
-    Highcharts.chart('highpiechart6', {
+    renderSrtChart('highpiechart6', {
         chart: {
             plotBackgroundColor: null,
             plotBorderWidth: 0,
